@@ -1,0 +1,35 @@
+{
+  "name": "visual-swe-feasible-check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "doctor": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node --import tsx scripts/doctor.ts",
+    "repos:qualify": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node --import tsx scripts/repos-qualify.ts",
+    "tasks:generate": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node --import tsx scripts/tasks-generate.ts",
+    "tasks:validate": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node --import tsx scripts/tasks-validate.ts",
+    "gemini:parse": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node --import tsx scripts/gemini-parse.ts",
+    "run:baseline": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node --import tsx scripts/run-baseline.ts",
+    "report": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node --import tsx scripts/report.ts",
+    "verify": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node --import tsx scripts/verify.ts",
+    "build": "pnpm -r --filter './fixtures/*' build",
+    "test": "pnpm -r --filter './fixtures/*' test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.21",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^18.3.21",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.5.0",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

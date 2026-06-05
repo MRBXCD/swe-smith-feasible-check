@@ -1,0 +1,15 @@
+node_modules/
+local.env
+.pnpm-store/
+.playwright-browsers/
+dist/
+coverage/
+.DS_Store
+data/repos/
+data/tasks/
+data/tmp/
+data/workspaces/
+runs/
+results/
+reports/
+*.log
