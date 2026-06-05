@@ -186,6 +186,7 @@ export async function materializeTask(index: number, mutation: Mutation) {
     repo: mutation.repo,
     instance_id: instanceId,
     source_commit: sourceCommit,
+    suite: mutation.suite ?? "standard",
     bug_type: mutation.bugType,
     route: mutation.route,
     viewport: mutation.viewport,

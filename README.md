@@ -25,6 +25,17 @@ pnpm run:baseline -- --mode gemini-codex --limit 30
 pnpm report
 ```
 
+To generate the visual-essential cohort, use the separate suite selector:
+
+```bash
+pnpm tasks:generate -- --suite visual-essential --count 8
+pnpm tasks:validate
+pnpm gemini:parse
+pnpm run:baseline -- --mode codex-only --limit 8
+pnpm run:baseline -- --mode gemini-codex --limit 8
+pnpm report
+```
+
 `pnpm doctor` is a package-manager command in pnpm 9, so the project-level
 doctor script is exposed as `pnpm run doctor`.
 
@@ -51,10 +62,12 @@ Put Gemini settings in `local.env` at the project root:
 ```bash
 GEMINI_API_KEY=your_real_key_here
 GEMINI_VISION_MODEL=gemini-2.5-flash
+CODEX_MODEL=gpt-5.1-codex-mini
 ```
 
-`local.env` is ignored by git. `pnpm run doctor` and `pnpm gemini:parse`
-load it automatically. Exported shell variables still take precedence.
+`local.env` is ignored by git. `pnpm run doctor`, `pnpm gemini:parse`, and
+`pnpm run:baseline` load it automatically. Exported shell variables still take
+precedence.
 
 ## Codex CLI Note
 
@@ -66,7 +79,18 @@ codex exec --sandbox workspace-write --skip-git-repo-check -C <workspace> <promp
 ```
 
 On older CLI versions it adds `--full-auto`. You can override the full command
-with `CODEX_EXEC_COMMAND`, or just set `CODEX_MODEL=<model>` to pass `-m`.
+with `CODEX_EXEC_COMMAND`, or set `CODEX_MODEL=<model>` to pass `-m`.
+
+If `CODEX_MODEL` is unset, the runner defaults to `gpt-5.1-codex-mini`.
+
+## Task Suites
+
+- `standard`: the original synthetic task set. This remains the default for
+  `pnpm tasks:generate`.
+- `visual-essential`: generic issue text and a generic bug class, with visual
+  differences focused on spacing, size, hierarchy, and position. This suite is
+  meant to reduce textual localization leakage.
+- `all`: cycles through both suites.
 
 ## Outputs
 

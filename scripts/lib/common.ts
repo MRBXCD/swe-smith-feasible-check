@@ -17,6 +17,7 @@ export const WORKSPACES_DIR = path.join(DATA_DIR, "workspaces");
 export const RUNS_DIR = path.join(ROOT_DIR, "runs");
 export const RESULTS_DIR = path.join(ROOT_DIR, "results");
 export const REPORTS_DIR = path.join(ROOT_DIR, "reports");
+export const DEFAULT_CODEX_MODEL = "gpt-5.1-codex-mini";
 
 export type Viewport = {
   width: number;
@@ -27,6 +28,7 @@ export type TaskManifest = {
   repo: string;
   instance_id: string;
   source_commit: string;
+  suite?: string;
   bug_type: string;
   route: string;
   viewport: Viewport;

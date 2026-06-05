@@ -11,9 +11,11 @@ import {
   resolveTaskPath,
   ROOT_DIR,
   RUNS_DIR,
+  DEFAULT_CODEX_MODEL,
   runCommand,
   writeJson
 } from "./lib/common.js";
+import { loadLocalEnv } from "./lib/local-env.js";
 import {
   copyBuggyWorkspace,
   runFixtureBuild,
@@ -21,9 +23,12 @@ import {
   verifyTaskWorkspace
 } from "./lib/tasks.js";
 
+await loadLocalEnv();
+
 const args = parseArgs();
 const mode = getArgString(args, "mode", "codex-only");
 const limit = getArgNumber(args, "limit", 30);
+const codexModel = process.env.CODEX_MODEL || DEFAULT_CODEX_MODEL;
 if (mode !== "codex-only" && mode !== "gemini-codex") {
   throw new Error("--mode must be codex-only or gemini-codex");
 }
@@ -51,8 +56,8 @@ function codexCommand(workspace: string, prompt: string) {
     timeoutMs: 20_000
   });
   const args = ["exec"];
-  if (process.env.CODEX_MODEL) {
-    args.push("-m", process.env.CODEX_MODEL);
+  if (codexModel) {
+    args.push("-m", codexModel);
   }
   if (`${help.stdout}\n${help.stderr}`.includes("--full-auto")) {
     args.push("--full-auto");
@@ -187,7 +192,9 @@ ${vision}
   const result = {
     instance_id: task.instance_id,
     mode,
+    codex_model: process.env.CODEX_EXEC_COMMAND ? "custom-command" : codexModel,
     repo: task.repo,
+    suite: task.suite ?? "standard",
     bug_type: task.bug_type,
     passed,
     elapsed_ms: elapsedMs,
@@ -206,6 +213,7 @@ ${vision}
 
 const summary = {
   mode,
+  codex_model: process.env.CODEX_EXEC_COMMAND ? "custom-command" : codexModel,
   ran_at: new Date().toISOString(),
   total: results.length,
   passed: results.filter((result) => result.passed).length,

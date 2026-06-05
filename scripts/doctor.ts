@@ -1,5 +1,6 @@
 import {
   commandOutput,
+  DEFAULT_CODEX_MODEL,
   ensureDir,
   pathExists,
   RESULTS_DIR,
@@ -37,6 +38,7 @@ const pnpmVersion =
   commandOutput("pnpm", ["--version"]);
 const chromiumPath = chromium.executablePath();
 const chromiumInstalled = await pathExists(chromiumPath);
+const codexModel = process.env.CODEX_MODEL || DEFAULT_CODEX_MODEL;
 
 const checks: Check[] = [
   {
@@ -73,6 +75,14 @@ const checks: Check[] = [
     detail: codexHelp.includes("--full-auto")
       ? "legacy --full-auto available"
       : "new exec interface; runner uses --sandbox workspace-write without --full-auto",
+    required: true
+  },
+  {
+    name: "Codex model",
+    ok: Boolean(codexModel),
+    detail: process.env.CODEX_MODEL
+      ? `${codexModel} from local.env or shell`
+      : `${codexModel} default`,
     required: true
   },
   {

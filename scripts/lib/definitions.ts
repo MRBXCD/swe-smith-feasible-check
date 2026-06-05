@@ -1,8 +1,11 @@
 import path from "node:path";
 import { fixtureDir, type Viewport } from "./common.js";
 
+export type MutationSuite = "standard" | "visual-essential" | "all";
+
 export type Mutation = {
   id: string;
+  suite?: Exclude<MutationSuite, "all">;
   bugType: string;
   repo: "synth-dashboard" | "synth-kanban";
   route: string;
@@ -224,11 +227,172 @@ export const mutations: Mutation[] = [
     failToPass: "visual:kanban-card-color-token",
     passToPass: ["build", "unit", "visual:kanban-mobile"],
     maxDiffRatio: 0.004
+  },
+  {
+    id: "dashboard.visual-metric-card-density",
+    suite: "visual-essential",
+    bugType: "visual_reference_mismatch",
+    repo: "synth-dashboard",
+    route: "/dashboard/overview",
+    viewport: desktop,
+    file: dashboardStyles,
+    find: ".metric-card {\n  padding: 18px;\n}",
+    replace: ".metric-card {\n  padding: 8px 24px 26px 6px;\n}",
+    title: "Dashboard overview reference mismatch",
+    issue:
+      "The overview page no longer matches the approved visual reference in one visible region. Localize the mismatch before changing code.",
+    failToPass: "visual:dashboard-overview-card-density",
+    passToPass: ["build", "unit"],
+    maxDiffRatio: 0.008
+  },
+  {
+    id: "dashboard.visual-metric-value-hierarchy",
+    suite: "visual-essential",
+    bugType: "visual_reference_mismatch",
+    repo: "synth-dashboard",
+    route: "/dashboard/overview",
+    viewport: desktop,
+    file: dashboardStyles,
+    find:
+      ".metric-value {\n  font-size: 2rem;\n  font-weight: 800;\n  margin: 8px 0;\n}",
+    replace:
+      ".metric-value {\n  font-size: 1.25rem;\n  font-weight: 800;\n  margin: 18px 0 2px;\n}",
+    title: "Dashboard metric reference mismatch",
+    issue:
+      "The overview page no longer matches the approved visual reference in one visible region. Localize the mismatch before changing code.",
+    failToPass: "visual:dashboard-overview-value-hierarchy",
+    passToPass: ["build", "unit"],
+    maxDiffRatio: 0.008
+  },
+  {
+    id: "dashboard.visual-sidebar-balance",
+    suite: "visual-essential",
+    bugType: "visual_reference_mismatch",
+    repo: "synth-dashboard",
+    route: "/dashboard/customers",
+    viewport: desktop,
+    file: dashboardStyles,
+    find:
+      ".sidebar {\n  background: #182033;\n  color: #eef4ff;\n  padding: 28px 20px;\n}",
+    replace:
+      ".sidebar {\n  background: #182033;\n  color: #eef4ff;\n  padding: 28px 8px;\n}",
+    title: "Dashboard shell reference mismatch",
+    issue:
+      "The customer operations page no longer matches the approved visual reference in one visible region. Localize the mismatch before changing code.",
+    failToPass: "visual:dashboard-shell-balance",
+    passToPass: ["build", "unit"],
+    maxDiffRatio: 0.008
+  },
+  {
+    id: "dashboard.visual-modal-position",
+    suite: "visual-essential",
+    bugType: "visual_reference_mismatch",
+    repo: "synth-dashboard",
+    route: "/dashboard/customers?modal=invite",
+    viewport: tablet,
+    file: dashboardStyles,
+    find: ".modal {\n  z-index: 40;\n  width: min(420px, 100%);",
+    replace:
+      ".modal {\n  z-index: 40;\n  width: min(420px, 100%);\n  transform: translate(36px, -24px);",
+    title: "Dashboard dialog reference mismatch",
+    issue:
+      "The dialog route no longer matches the approved visual reference in one visible region. Localize the mismatch before changing code.",
+    failToPass: "visual:dashboard-dialog-position",
+    passToPass: ["build", "unit"],
+    maxDiffRatio: 0.008
+  },
+  {
+    id: "kanban.visual-board-spacing",
+    suite: "visual-essential",
+    bugType: "visual_reference_mismatch",
+    repo: "synth-kanban",
+    route: "/board",
+    viewport: desktop,
+    file: kanbanStyles,
+    find:
+      ".board-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 16px;\n  align-items: start;\n}",
+    replace:
+      ".board-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 4px;\n  align-items: start;\n}",
+    title: "Kanban board reference mismatch",
+    issue:
+      "The board page no longer matches the approved visual reference in one visible region. Localize the mismatch before changing code.",
+    failToPass: "visual:kanban-board-spacing",
+    passToPass: ["build", "unit"],
+    maxDiffRatio: 0.008
+  },
+  {
+    id: "kanban.visual-card-density",
+    suite: "visual-essential",
+    bugType: "visual_reference_mismatch",
+    repo: "synth-kanban",
+    route: "/board",
+    viewport: desktop,
+    file: kanbanStyles,
+    find:
+      ".task-card {\n  background: #faf8f4;\n  border: 1px solid #e7dfd5;\n  border-radius: 8px;\n  padding: 12px;\n}",
+    replace:
+      ".task-card {\n  background: #faf8f4;\n  border: 1px solid #e7dfd5;\n  border-radius: 8px;\n  padding: 4px 22px 22px 4px;\n}",
+    title: "Kanban card reference mismatch",
+    issue:
+      "The board page no longer matches the approved visual reference in one visible region. Localize the mismatch before changing code.",
+    failToPass: "visual:kanban-card-density",
+    passToPass: ["build", "unit"],
+    maxDiffRatio: 0.008
+  },
+  {
+    id: "kanban.visual-column-header-balance",
+    suite: "visual-essential",
+    bugType: "visual_reference_mismatch",
+    repo: "synth-kanban",
+    route: "/board",
+    viewport: desktop,
+    file: kanbanStyles,
+    find:
+      ".column-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 12px;\n}",
+    replace:
+      ".column-header {\n  display: flex;\n  align-items: flex-start;\n  justify-content: flex-start;\n  gap: 4px;\n  margin-bottom: 2px;\n}",
+    title: "Kanban header reference mismatch",
+    issue:
+      "The board page no longer matches the approved visual reference in one visible region. Localize the mismatch before changing code.",
+    failToPass: "visual:kanban-column-header-balance",
+    passToPass: ["build", "unit"],
+    maxDiffRatio: 0.008
+  },
+  {
+    id: "kanban.visual-dialog-position",
+    suite: "visual-essential",
+    bugType: "visual_reference_mismatch",
+    repo: "synth-kanban",
+    route: "/board?dialog=settings",
+    viewport: tablet,
+    file: kanbanStyles,
+    find: ".settings-dialog {\n  width: min(430px, 100%);\n  padding: 20px;\n}",
+    replace:
+      ".settings-dialog {\n  width: min(430px, 100%);\n  padding: 20px;\n  transform: translate(-34px, 26px);\n}",
+    title: "Kanban dialog reference mismatch",
+    issue:
+      "The dialog route no longer matches the approved visual reference in one visible region. Localize the mismatch before changing code.",
+    failToPass: "visual:kanban-dialog-position",
+    passToPass: ["build", "unit"],
+    maxDiffRatio: 0.008
   }
 ];
 
-export function mutationForIndex(index: number): Mutation {
-  return mutations[index % mutations.length];
+export function mutationsForSuite(suite: MutationSuite): Mutation[] {
+  if (suite === "all") {
+    return mutations;
+  }
+  return mutations.filter(
+    (mutation) => (mutation.suite ?? "standard") === suite
+  );
+}
+
+export function mutationForIndex(
+  index: number,
+  suite: MutationSuite = "standard"
+): Mutation {
+  const suiteMutations = mutationsForSuite(suite);
+  return suiteMutations[index % suiteMutations.length];
 }
 
 export function mutationFilePath(mutation: Mutation) {
